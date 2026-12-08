@@ -1,36 +1,137 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Nilsankar's Lab
+
+### Explore. Experiment. Discover.
+
+**Beyond Theory. Learn by Doing.**
+
+Nilsankar's Lab is an interactive digital laboratory dedicated to exploring science, engineering, mathematics, technology, business, and artificial intelligence through practical experiments, simulations, and research.
+
+The platform aims to bridge the gap between theoretical knowledge and practical understanding by providing an accessible environment where learners, students, engineers, and curious minds can explore concepts through interactive experiences.
+
+**Live Website:** https://nilsankar.vercel.app/
+
+## Vision
+
+To create an open digital environment that encourages curiosity, experimentation, interdisciplinary learning, research, and technological innovation.
+
+## Mission
+
+- Simplify complex scientific and technological concepts.
+- Promote practical and interactive learning.
+- Develop educational simulations and computational tools.
+- Encourage independent research and experimentation.
+- Connect theoretical knowledge with real-world applications.
+
+## Laboratories
+
+| Laboratory | Areas of Exploration |
+|---|---|
+| Electronics | Digital electronics, circuits, logic gates, and embedded systems |
+| Programming | Algorithms, software development, and computational thinking |
+| Mathematics | Mathematical concepts, calculations, and computational models |
+| Physics | Scientific principles, physical phenomena, and simulations |
+| Business | Management, finance, economics, and business analytics |
+| AI & Data Science | Artificial intelligence, machine learning, and data analytics |
+
+## Available Experiments
+
+### Logic Gate Simulator
+
+An interactive digital electronics simulator that allows users to explore the behaviour of fundamental logic gates.
+
+- AND, OR, NOT, NAND, NOR, XOR, and XNOR gates
+- Interactive binary inputs
+- Dynamic circuit visualisation
+- Truth tables
+- Real-time output calculation
+
+### Numerology Calculator
+
+An exploratory computational tool implementing traditional Chaldean and Pythagorean numerology systems.
+
+- Name and brand name analysis
+- Email username analysis
+- Mobile number analysis
+- Date of birth calculations
+- Birth number and life path number
+- Interactive calculation breakdowns
+
+Numerology is presented for educational and exploratory purposes and is not a scientifically validated predictive method.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Application framework |
+| React | User interface development |
+| JavaScript | Application logic |
+| Tailwind CSS | Styling and responsive design |
+| daisyUI | UI components |
+| Lucide React | Icons |
+| Motion | Animations and transitions |
+| GitHub | Source code and version control |
+| Vercel | Hosting and deployment |
 
 ## Getting Started
 
-First, run the development server:
+Clone the repository:
+
+```bash
+git clone https://github.com/nilsankarhaobam/nilsankar-portfolio.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd nilsankar-portfolio
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+To create a production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+## Research and Development
 
-To learn more about Next.js, take a look at the following resources:
+Nilsankar's Lab is a continuously evolving initiative focused on interdisciplinary exploration, computational experimentation, educational technology, and applied research.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Future development will include additional interactive experiments, scientific simulations, analytical tools, research projects, and educational resources.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Status
 
-## Deploy on Vercel
+**Version:** 1.0.0
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Status:** Active Development
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This initial release establishes the foundation of the platform. New laboratories, experiments, features, and research resources will be introduced progressively.
+
+## Developer
+
+**Nilsankar**
+
+Engineer | Developer | Research Enthusiast
+
+An initiative of **A1B6 Research and Development**.
+
+*Research. Build. Innovate.*
+
+---
+
+**Nilsankar's Lab**
+
+*Explore. Experiment. Discover.*
