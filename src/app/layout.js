@@ -14,63 +14,28 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://nilsankar.vercel.app"),
-
-  title: {
-    default: "Nilsankar's Lab",
-    template: "%s | Nilsankar",
-  },
-
-  description:
-    "Full Stack Developer focused on Research, AI, and Building Innovative Web Applications. Explore projects, experiments, and discoveries by Nilsankar.",
-
-  keywords: [
-    "Nilsankar",
-    "Full Stack Developer",
-    "MERN Stack",
-    "AI Developer",
-    "React Developer",
-    "Next.js Portfolio",
-    "Research and Innovation",
-  ],
-
-  authors: [{ name: "Nilsankar" }],
-
-  openGraph: {
-    title: "Nilsankar | Full Stack Developer",
-    description:
-      "Building the Future Through Research & Code. Explore projects, AI research, and innovation.",
-    url: "https://nilsankar.vercel.app",
-    siteName: "Nilsankar",
-    locale: "en_US",
-    type: "website",
-    images: [
-  {
-    url: "/og-image.png",
-    width: 1200,
-    height: 630,
-    alt: "Nilsankar Portfolio",
-  },
-],
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: "Nilsankar | Full Stack Developer",
-    description:
-      "Research-driven Full Stack Developer exploring AI and innovation.",
-  },
+  title: "Nilsankar's Lab",
+  description: "Exlpore. Experiment. Discover.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="light">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-base-200`}
-      >
+    <html
+      lang="en"
+      data-theme="dark"
+      data-scroll-behavior="smooth"
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased motion-safe:scroll-smooth`}
+    >
+      <body className="min-h-full flex flex-col">
+
         <Navbar />
-        {children}
-        <Footer/>
+
+        <main className="flex-1">
+          {children}
+        </main>
+
+        <Footer />
+
       </body>
     </html>
   );

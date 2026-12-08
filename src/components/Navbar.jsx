@@ -1,66 +1,92 @@
-'use client'
-import Link from 'next/link';
-import React, { useState } from 'react';
+"use client";
+
+import { useState, useCallback } from "react";
+import Link from "next/link";
+import { FlaskConical, Menu } from "lucide-react";
+import Image from "next/image";
+import NavigationDrawer from "./NavigationDrawer";
 
 const Navbar = () => {
-    const [darkMode, setdarkMode] = useState(false);
-    const toggleDarkMode =(e)=>{
-        e.preventDefault();
-        setdarkMode(!darkMode);
-        const theme = darkMode ? 'light' : 'dark'
-        document.documentElement.setAttribute("data-theme", theme)
+  const [isOpen, setIsOpen] = useState(false);
 
-    }
+  const closeDrawer = useCallback(() => {
+    setIsOpen(false);
+  }, []);
+
   return (
-    <div className="navbar bg-base-100 shadow-sm">
+    <>
+      <header className="sticky top-0 z-50 bg-base-100 border-b border-base-300">
 
-        {/* Mobile View */}
-        <div className="navbar-start">
-            <div className="dropdown">
-            <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
-            </div>
-            <ul
-                tabIndex="-1"
-                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 min-h-screen p-2 shadow">
-                <li><Link href='/'>Home</Link></li>
-                <li>
-                <a>Other Universe</a>
-                <ul className="p-2">
-                    <li><a>Coming Soon</a></li>
-                    <li><a>Coming Soon</a></li>
-                </ul>
-                </li>
-                <li><Link href='/about'>About</Link></li>
-            </ul>
-            </div>
-            <Link href="/" className="btn btn-ghost text-xl">Nilsankar&apos;s Lab</Link>
-        </div>
+        <nav className="navbar max-w-7xl mx-auto px-4 py-3">
 
-        {/* Desktop View */}
-        <div className="navbar-center hidden lg:flex">
-            <ul className="menu menu-horizontal px-1">
-            <li><Link href='/'>Home</Link></li>
-            <li>
-                <details>
-                <summary>Other Universe</summary>
-                <ul className="p-2 bg-base-100 w-40 z-1">
-                    <li><a>Coming Soon</a></li>
-                    <li><a>Coming Soon</a></li>
-                    <li><a>Coming Soon</a></li>
-                </ul>
-                </details>
-            </li>
-            <li><Link href='/about'>About</Link></li>
-            </ul>
-        </div>
-        <div className="navbar-end">
-            <button className='btn btn-sm btn-outline' onClick={toggleDarkMode}>
-                {darkMode ?  'Light Mode' : 'Dark Mode'}
+          {/* Brand */}
+          <div className="flex-1">
+            <Link href="/" className="flex items-center gap-3">
+
+              <Image
+                    src="/images/logo-main.png"
+                    alt="Nilsankar's Lab Logo"
+                    width={60}
+                    height={60}
+                    className="w-12 h-12 object-contain"
+                    preload
+                    />
+
+              <div>
+                <h1 className="text-lg font-bold">
+                  Nilsankar&apos;s Lab
+                </h1>
+
+                <p className="text-xs opacity-70">
+                  Explore. Experiment. Discover.
+                </p>
+              </div>
+
+            </Link>
+          </div>
+
+          {/* Navbar controls */}
+          <div className="flex items-center gap-1">
+
+       
+
+            <button
+              type="button"
+              onClick={() => setIsOpen(true)}
+              className="btn btn-ghost btn-circle"
+              aria-label="Open navigation"
+              aria-expanded={isOpen}
+              aria-controls={isOpen ? "navigation-drawer" : undefined}
+            >
+              
+
+          <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <path d="M3 7H21" />
+              <path d="M3 15H14" />
+            </svg>
+
             </button>
-        </div>
-        </div>
+
+          </div>
+
+        </nav>
+      </header>
+
+      <NavigationDrawer
+        isOpen={isOpen}
+        onClose={closeDrawer}
+      />
+    </>
   );
-}
+};
 
 export default Navbar;

@@ -1,69 +1,153 @@
-import Link from 'next/link';
-import React from 'react';
+import Image from "next/image";
+import Link from "next/link";
+import { GitFork, BriefcaseBusiness, Mail } from "lucide-react";
+import { laboratories } from "@/lib/laboratories";
+
+const navigation = [
+  { name: "Home", href: "/" },
+  { name: "Laboratories", href: "/labs" },
+  { name: "About", href: "/about" },
+  { name: "Experiments", href: "/experiments" },
+  { name: "Research", href: "/research" },
+];
 
 const Footer = () => {
   return (
-    <div>
-      {/* ---------------- FOOTER SECTION ---------------- */}
-<footer className="bg-neutral text-neutral-content pt-16 pb-10 px-6 md:px-20">
-  <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-    
-    {/* Brand / About Section */}
-    <div className="space-y-4">
-      <h2 className="text-2xl font-bold tracking-tighter text-white">Nilsankar&apos;s Lab</h2>
-      <p className="text-sm text-neutral-content/70 leading-relaxed">
-        Exploring the intersection of code, research, and cosmic curiosity. 
-        Building digital experiences that bridge the gap between ideas and reality.
-      </p>
-    </div>
+    <footer className="bg-base-200 border-t border-base-300 mt-auto">
 
-    {/* Quick Links Grid */}
-    <div>
-      <h3 className="text-white font-semibold mb-4 uppercase text-xs tracking-widest">Navigation</h3>
-      <ul className="space-y-2 text-sm text-neutral-content/80">
-        <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
-        <li><Link href="#research" className="hover:text-white transition-colors">Research</Link></li>
-        <li><Link href="#projects" className="hover:text-white transition-colors">Projects</Link></li>
-        <li><Link href="#experiments" className="hover:text-white transition-colors">Experiments</Link></li>
-      </ul>
-    </div>
+      <div className="max-w-7xl mx-auto px-6 py-12">
 
-    {/* Resources Grid */}
-    <div>
-      <h3 className="text-white font-semibold mb-4 uppercase text-xs tracking-widest">Resources</h3>
-      <ul className="space-y-2 text-sm text-neutral-content/80">
-        <li><Link href="#" className="hover:text-white transition-colors">Documentation</Link></li>
-        <li><Link href="#" className="hover:text-white transition-colors">AI Models</Link></li>
-        <li><Link href="#" className="hover:text-white transition-colors">Open Source</Link></li>
-        <li><Link href="#" className="hover:text-white transition-colors">Tech Stack</Link></li>
-      </ul>
-    </div>
+        {/* Main footer grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
 
-    {/* Connect / Newsletter */}
-    <div className="space-y-4">
-      <h3 className="text-white font-semibold uppercase text-xs tracking-widest">Stay Connected</h3>
-      <div className="flex gap-4">
-         {/* You can add Social Icons here */}
-         <Link href="#" className="p-2 bg-white/10 rounded-full hover:bg-white/20 transition-all">Github</Link>
-         <Link href="#" className="p-2 bg-white/10 rounded-full hover:bg-white/20 transition-all">LinkedIn</Link>
+          {/* Brand */}
+          <div>
+            <Link href="/" className="flex items-center gap-3 mb-4">
+              <Image
+                src="/images/logo-main.png"
+                alt="Nilsankar's Lab Logo"
+                width={48}
+                height={48}
+                className="w-12 h-12 object-contain"
+              />
+
+              <h2 className="text-lg font-bold">
+                Nilsankar&apos;s Lab
+              </h2>
+            </Link>
+
+            <p className="text-sm font-medium mb-3">
+              Explore. Experiment. Discover.
+            </p>
+
+            <p className="text-sm opacity-70 leading-relaxed">
+              An interactive space for scientific exploration,
+              technology, research and practical learning.
+            </p>
+          </div>
+
+          {/* Navigation */}
+          <div>
+            <h3 className="font-semibold mb-4">
+              Navigation
+            </h3>
+
+            <ul className="space-y-3 text-sm">
+              {navigation.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="opacity-70 hover:opacity-100 hover:text-[#1683AE] transition-colors"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Laboratories */}
+          <div>
+            <h3 className="font-semibold mb-4">
+              Laboratories
+            </h3>
+
+            <ul className="space-y-3 text-sm">
+              {Object.values(laboratories).map((lab) => (
+                <li key={lab.href}>
+                  <Link
+                    href={lab.href}
+                    className="opacity-70 hover:opacity-100 hover:text-[#1683AE] transition-colors"
+                  >
+                    {lab.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Stay Connected */}
+          <div>
+            <h3 className="font-semibold mb-4">
+              Stay Connected
+            </h3>
+
+            <div className="flex items-center gap-3 mb-5">
+              <span className="opacity-70">
+                <GitFork size={22} />
+              </span>
+
+              <span className="opacity-70">
+                <BriefcaseBusiness size={22} />
+              </span>
+
+              <span className="opacity-70">
+                <Mail size={22} />
+              </span>
+            </div>
+
+            <p className="text-sm italic opacity-60 leading-relaxed">
+              &ldquo;The universe is under no obligation
+              to make sense to you.&rdquo;
+            </p>
+          </div>
+
+        </div>
+
+        {/* Divider */}
+        <div className="border-t border-base-300 mt-10 pt-6">
+
+          {/* Copyright and legal links */}
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs opacity-70">
+
+            <p>
+              © {new Date().getFullYear()} Nilsankar Singha.
+              All rights reserved.
+            </p>
+
+            <div className="flex gap-5">
+              <Link href="/privacy" className="hover:underline">
+                Privacy Policy
+              </Link>
+
+              <Link href="/terms" className="hover:underline">
+                Terms of Service
+              </Link>
+            </div>
+
+          </div>
+
+          {/* Parent initiative */}
+          <p className="text-center text-xs opacity-50 mt-6">
+            An initiative of A1B6 Research and Development
+          </p>
+
+        </div>
+
       </div>
-      <p className="text-xs text-neutral-content/60 italic">
-        "The universe is under no obligation to make sense to you."
-      </p>
-    </div>
-  </div>
 
-  {/* Bottom Bar */}
-  <div className="max-w-7xl mx-auto border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-neutral-content/50">
-    <p>© {new Date().getFullYear()} Nilsankar Singha. All rights reserved.</p>
-    <div className="flex gap-6">
-      <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
-      <Link href="#" className="hover:text-white transition-colors">Terms of Service</Link>
-    </div>
-  </div>
-</footer>
-    </div>
+    </footer>
   );
-}
+};
 
 export default Footer;
