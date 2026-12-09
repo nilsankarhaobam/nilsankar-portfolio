@@ -92,8 +92,8 @@ export const metadata = {
         images: ["/images/Banner.png"],
       },
 
-      other: {
-        "date": "2026-12-08T22:00:00+05:30",
+     other: {
+        "date": "2026-12-08T17:05:00+05:30",
         "DC.date.issued": "2026-12-08T17:05:00+05:30",
       },
     };
