@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 
-    export const metadata = {
+    
+export const metadata = {
       metadataBase: new URL("https://nilsankar.vercel.app"),
 
       title: "Nilsankar's Lab | Explore. Experiment. Discover.",
@@ -60,28 +61,43 @@ const geistMono = Geist_Mono({
 
       openGraph: {
         title: "Nilsankar's Lab",
+
         description:
           "Explore science, engineering, mathematics, technology, business and artificial intelligence through interactive experiments, simulations and practical learning.",
+
         url: "https://nilsankar.vercel.app/",
+
         siteName: "Nilsankar's Lab",
+
         images: [
           {
             url: "/images/Banner.png",
             alt: "Nilsankar's Lab - Beyond Theory. Learn by Doing.",
           },
         ],
+
         locale: "en_IN",
+
         type: "website",
       },
 
       twitter: {
         card: "summary_large_image",
+
         title: "Nilsankar's Lab",
+
         description:
           "Explore science, engineering, mathematics, technology, business and artificial intelligence through interactive experiments, simulations and practical learning.",
+
         images: ["/images/Banner.png"],
       },
+
+      other: {
+        "date": "2026-12-08",
+        "DC.date.issued": "2026-12-08",
+      },
     };
+
 
 
 export default function RootLayout({ children }) {
